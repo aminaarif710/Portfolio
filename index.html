@@ -1,466 +1,556 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>My Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    
-    :root {
-      --bg:        #0d0d0d;
-      --surface:   #161616;
-      --accent:    #c9f542;   
-      --text:      #f0ede6;
-      --muted:     #888;
-      --border:    #2a2a2a;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amina Arif — Web Developer & ML Enthusiast</title>
+  <meta name="description" content="Portfolio of Amina Arif — a Web Developer and Machine Learning enthusiast building clean, high-performance web apps, ML projects, and freelance design work under BuildWithAmina.">
+  <meta name="keywords" content="Amina Arif, Amna, BuildWithAmina, web developer portfolio, React developer, Flutter developer, machine learning projects, Sialkot developer, University of Gujrat">
+  <meta name="author" content="Amina Arif">
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  <!-- Open Graph / social preview -->
+  <meta property="og:title" content="Amina Arif — Web Developer & ML Enthusiast">
+  <meta property="og:description" content="Portfolio showcasing web development, machine learning, and design projects by Amina Arif (BuildWithAmina).">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      line-height: 1.7;
-    }
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amina Arif — Web Developer & ML Enthusiast">
+  <meta name="twitter:description" content="Portfolio showcasing web development, machine learning, and design projects by Amina Arif.">
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 70px; 
-      padding: 0 5%;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 100;
-    }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: var(--accent);
-    }
-    .logo img {
-  height: 100px;        
-  width: auto;
-  mix-blend-mode: lighten;
-  display: block;        
-  margin: auto 0; 
-}
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 0.05em;
-      transition: color 0.3s;
-    }
-    .nav-links a:hover { color: var(--accent); }
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%230A0B14'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='800' font-size='55' fill='url(%23g)' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
-    #darkModeBtn {
-  background: none;
-  border: 2px solid white;
-  color: white;
-  font-size: 18px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-body.dark-mode {
-  background-color: #121212;
-  color: #f4f4f9;
-}
-
-body.dark-mode .skill-card,
-body.dark-mode .project-card {
-  background-color: #1e1e1e;
-  color: #f4f4f9;
-}
-
-body.dark-mode .contact-form {
-  background-color: #1e1e1e;
-}
-
-body.dark-mode .contact-form input,
-body.dark-mode .contact-form textarea {
-  background-color: #2a2a2a;
-  color: white;
-  border-color: #444;
-}
-body {
-  transition: background-color 0.3s, color 0.3s;
-}
-
-    .hero {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4rem 5%;
-      position: relative;
-      overflow: hidden;
-      background-image: url('images/port.jpg');
-      background-size: cover;
-      background-position: center;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(201,245,66,0.08), transparent 70%);
-      top: -100px; right: -100px;
-      border-radius: 50%;
-      pointer-events: none;
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65); 
-      z-index: 0;
-      }
-    .hero-tag {
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-    .hero-tag, .hero h1, .hero p, .hero .btn {
-      position: relative;
-      z-index: 1;
-    }
-    
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 span { color: var(--accent); }
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 520px;
-      margin-bottom: 2.5rem;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 2rem;
-      background: var(--accent);
-      color: #000;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 0.05em;
-      transition: opacity 0.3s, transform 0.3s;
-    }
-    .btn:hover { opacity: 0.85; transform: translateY(-2px); }
-
-    section { padding: 5rem 5%; }
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      margin-bottom: 3rem;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .about-img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-    }
-    .about-text p { color: var(--muted); margin-bottom: 1.2rem; }
-    .about-text strong { color: var(--text); }
-
-    #skills { background: var(--surface); }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1rem;
-    }
-    .skill-card {
-      border: 1px solid var(--border);
-      padding: 1.5rem 1rem;
-      text-align: center;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .skill-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-    .skill-name { font-size: 0.85rem; color: var(--muted); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-    .project-card {
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transition: border-color 0.3s;
-    }
-    .project-card:hover { border-color: var(--accent); }
-    .project-thumb {
-      width: 100%;
-      height: 200px;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .project-info { padding: 1.5rem; }
-    .project-info h3 {
-      font-family: 'Playfair Display', serif;
-      margin-bottom: 0.5rem;
-    }
-    .project-info p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
-    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .tag {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.7rem;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .project-link {
-      display: inline-block;
-      margin-top: 1rem;
-      color: var(--accent);
-      font-size: 0.85rem;
-      text-decoration: none;
-      letter-spacing: 0.05em;
-    }
-    
-/* ===== Fetch & Activity Demo ===== */
-#fetch-demo, #activity-demo {
-  text-align: center;
-}
-
-#fetchBtn, #activityBtn {
-  background: var(--accent);
-  color: #000;
-  border: none;
-  padding: 0.85rem 2rem;
-  font-weight: 500;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  margin-bottom: 1.5rem;
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-#fetchBtn:hover, #activityBtn:hover {
-  opacity: 0.85;
-  transform: translateY(-2px);
-}
-
-#fetchResult, #activityResult {
-  color: var(--muted);
-  max-width: 520px;
-  margin: 0 auto;
-  font-size: 0.95rem;
-  border: 1px solid var(--border);
-  padding: 1.2rem 1.5rem;
-  background: var(--surface);
-}
-
-    #contact { background: var(--surface); }
-    .contact-wrapper { max-width: 600px; }
-    .contact-wrapper p { color: var(--muted); margin-bottom: 2rem; }
-    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.5rem;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.3s;
-    }
-    .contact-item:hover { border-color: var(--accent); }
-    .contact-item span { color: var(--muted); font-size: 0.85rem; }
-
-    footer {
-      padding: 2rem 5%;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 1rem; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <nav>
-    <div class="logo">
-  <img src="images/logo2.png" alt="Amna" >
-</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button id="darkModeBtn">🌙</button>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <section class="hero">
+  <nav class="navbar">
+    <span class="logo">Amna<span class="accent">.</span></span>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="toggle-thumb">🌙</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <section class="hero" id="home">
-    <p class="hero-tag">✦ Portfolio</p>
-    <h1>Hi, I'm <span>Amina Arif</span><br/>Web Designer</h1>   
-    <p>I build clean, beautiful websites that make an impression. Based in Pakistan, open to freelance work.</p>
-    <a href="#projects" class="btn">View My Work →</a>
-  </section>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Opportunities 🚀
+        </div>
 
-  <section id="about">
-    <p class="section-label">About Me</p>
-    <p class="section-title">A little about<br/>who I am</p>
-    <div class="about-grid">
-    <img src="images/me.jpg" alt="Project 1" style="width:100%; height:100%; object-fit:cover;"> 
-      <div class="about-text">
-        
-        <p>Hello! I'm <strong>Amna Arif</strong>, a passionate web designer from Pakistan. I love turning ideas into beautiful, functional websites.</p>
-        <p>I'm currently learning <strong>HTML, CSS, JavaScript and React</strong> and building projects to grow my skills every day.</p>
-        <p>When I'm not coding, I enjoy <strong>Reading books</strong>. I'm looking for opportunities to work on exciting projects!</p>
-        <br/>
-        <a href="#contact" class="btn">Let's Talk</a>
-      </div>
-    </div>
-  </section>
+        <p class="eyebrow">Hi, I'm</p>
+        <h1 class="hero-title gradient-text">Amina Arif</h1>
 
-  <section id="skills">
-    <p class="section-label">What I Know</p>
-    <p class="section-title">My Skills</p>
-    <div class="skills-grid">
-     
-      <div class="skill-card">
-        <div class="skill-icon">🌐</div>
-        <div class="skill-name">HTML</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🎨</div>
-        <div class="skill-name">CSS</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">⚡</div>
-        <div class="skill-name">JavaScript</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">⚛️</div>
-        <div class="skill-name">React</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">📱</div>
-        <div class="skill-name">Responsive Design</div>
-      </div>
-     
-    </div>
-  </section>
+        <p class="hero-role">I'm a <span id="typewriter"></span><span class="cursor">|</span></p>
 
-  <section id="projects">
-    <p class="section-label">My Work</p>
-    <p class="section-title">Projects</p>
-    <div class="projects-grid">
+        <p class="hero-desc">A passionate Full Stack &amp; ML-focused developer crafting high-performance web apps, thoughtful designs, and intelligent digital solutions — from pixel-perfect UIs to robust backend logic, with clean architecture and attention to detail.</p>
 
-      <div class="project-card">
-        <div class="project-thumb">
-  <img src="images/p1.png" alt="Project 1" style="width:100%; height:100%;">
-</div> 
-        <div class="project-info">
-          <h3>Moments & Co</h3>
-          <p>Simplify your event planning experience with our all-in-one platform.</p>
-          <div class="project-tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JS</span>
-          </div>
-          <a href="#" class="project-link">View Project →</a>  
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">🚀 View Projects</a>
+          <a href="#contact" class="btn btn-outline">✈️ Hire Me</a>
+        </div>
+        <div class="hero-buttons hero-buttons-secondary">
+          <a href="https://drive.google.com/file/d/1DXKDDdWVl6tWhPnu34aGTqrUdM7K4nZE/view?usp=sharing" target="_blank" class="btn btn-cv">⬇ Download CV</a>
+        </div>
+
+        <div class="social-icons">
+          <a href="https://github.com/aminaarif710" target="_blank" class="social-icon" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/amina-arif-300a79310" target="_blank" class="social-icon" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          </a>
         </div>
       </div>
 
-      <div class="project-card">
-        <div class="project-thumb">
-  <img src="images/p2.png" alt="Project 1" style="width:100%; height:100%;">
-</div>
-        <div class="project-info">
-          <h3>Sweet Treats</h3>
-          <p>Sweet Treats is a dessert-focused recipe website dedicated to making life a little sweeter!</p>
-          <div class="project-tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JS</span>
-            <span class="tag">React</span>
+      <div class="hero-photo-wrap">
+        <div class="photo-ring">
+          <div class="photo-placeholder">
+            <span>AA</span>
           </div>
-          <a href="#" class="project-link">View Project →</a>
+        </div>
+        <div class="float-badge badge-top">💻 Web Dev</div>
+        <div class="float-badge badge-left">🐍 ML Engineer</div>
+        <div class="float-badge badge-right">🎨 UI/UX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-header">
+    <p class="eyebrow">01 — Get to know me</p>
+    <h2 class="section-title">About Me</h2>
+  </div>
+
+  <div class="about-content reveal">
+    <div class="about-info glass">
+      <div class="about-photo">
+        <span>AA</span>
+      </div>
+      <h3 class="about-name">Amina Arif</h3>
+      <p class="about-role">Web Developer &amp; ML Enthusiast</p>
+
+      <ul class="about-facts">
+        <li><span class="fact-label">Location</span><span>Sialkot, Pakistan</span></li>
+        <li><span class="fact-label">Education</span><span>BSCS, University of Gujrat</span></li>
+        <li><span class="fact-label">Focus</span><span>Web &amp; ML Development</span></li>
+        <li><span class="fact-label">Freelance</span><span>BuildWithAmina</span></li>
+        <li><span class="fact-label">Status</span><span class="fact-status">Open to Opportunities</span></li>
+      </ul>
+    </div>
+
+    <div class="about-main">
+      <div class="about-card glass">
+        <p>I'm a BSCS student at the University of Gujrat, based in Sialkot, working at the intersection of clean code and clean design. Under <span class="highlight">BuildWithAmina</span>, I take on freelance graphic design and web development work, while my coursework pushes me deeper into machine learning and applied AI.</p>
+        <p>I care about interfaces that feel considered — and the systems behind them being just as solid. Every project I take on is an opportunity to tighten that connection between how something looks and how it actually works.</p>
+      </div>
+
+      <div class="about-highlights">
+        <div class="highlight-item glass">
+          <span class="highlight-icon">🎯</span>
+          <div>
+            <h4>Full Stack Development</h4>
+            <p>React, Node.js, and Flutter for end-to-end web and mobile products.</p>
+          </div>
+        </div>
+        <div class="highlight-item glass">
+          <span class="highlight-icon">🧠</span>
+          <div>
+            <h4>Machine Learning</h4>
+            <p>TensorFlow-based models, from image classification to NLP.</p>
+          </div>
+        </div>
+        <div class="highlight-item glass">
+          <span class="highlight-icon">🎨</span>
+          <div>
+            <h4>Design-First Thinking</h4>
+            <p>Illustrator &amp; CorelDRAW background shaping every UI decision.</p>
+          </div>
         </div>
       </div>
-
     </div>
-  </section>
+  </div>
 
-  <section id="fetch-demo">
-      <h2>Random Quote</h2>
-      <button id="fetchBtn">Get Quote</button>
-      <p id="fetchResult">Click the button to load a quote...</p>
-    </section>
+  <div class="about-stats-row reveal">
+    <div class="stat-card glass">
+      <span class="stat-number">10+</span>
+      <span class="stat-label">Projects Built</span>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-number">3+</span>
+      <span class="stat-label">Domains — Web, ML, Design</span>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-number">2+</span>
+      <span class="stat-label">Professional Certificates</span>
+    </div>
+    <div class="stat-card glass">
+      <span class="stat-number">2</span>
+      <span class="stat-label">Internships Completed</span>
+    </div>
+  </div>
+</section>
+<section class="skills" id="skills">
+  <div class="section-header">
+    <span class="section-pill">02 — EXPERTISE</span>
+    <h2 class="section-title">My Skills</h2>
+    <p class="section-subtitle">A curated set of technologies I use to build production-ready apps</p>
+  </div>
 
-    <section id="activity-demo">
-      <h2>Random Activity Idea</h2>
-      <button id="activityBtn">Suggest Activity</button>
-      <p id="activityResult">Click the button for an idea...</p>
-    </section>
+  <div class="skills-featured reveal">
+    <span class="skills-featured-icon">🚀</span>
+    <div class="skills-featured-body">
+      <h3>Full Stack &amp; ML Developer</h3>
+      <p>I build end-to-end web platforms with the MERN stack and Python/Flask, and bring machine learning models into real products — from RESTful APIs to pixel-perfect UIs, I handle the complete development lifecycle.</p>
+      <div class="skills-featured-tags">
+        <span>React</span>
+        <span>Node.js</span>
+        <span>MongoDB</span>
+        <span>Python</span>
+        <span>TensorFlow</span>
+      </div>
+    </div>
+  </div>
 
-  <section id="contact">
-    <p class="section-label">Get In Touch</p>
-    <p class="section-title">Contact Me</p>
-    <div class="contact-wrapper">
-      <p>If you have any project come to inbox...</p>
-      <div class="contact-links">
-        <a href="mailto:aminaarif710@gmail.com" class="contact-item">
-          📧 <span>aminaarif710@gmail.com</span>
+  <div class="skills-icon-grid reveal">
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=react" alt="React" loading="lazy">
+      <h4>React</h4>
+      <span class="skill-icon-badge">COMPONENTS</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy">
+      <h4>Node.js</h4>
+      <span class="skill-icon-badge">RUNTIME</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=express" alt="Express" loading="lazy">
+      <h4>Express</h4>
+      <span class="skill-icon-badge">REST API</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB" loading="lazy">
+      <h4>MongoDB</h4>
+      <span class="skill-icon-badge">NOSQL</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy">
+      <h4>Python</h4>
+      <span class="skill-icon-badge">SCRIPTING</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=flask" alt="Flask" loading="lazy">
+      <h4>Flask</h4>
+      <span class="skill-icon-badge">PY WEB</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=tensorflow" alt="TensorFlow" loading="lazy">
+      <h4>TensorFlow</h4>
+      <span class="skill-icon-badge">ML MODELS</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=html" alt="HTML5" loading="lazy">
+      <h4>HTML5</h4>
+      <span class="skill-icon-badge">SEMANTIC</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=css" alt="CSS3" loading="lazy">
+      <h4>CSS3</h4>
+      <span class="skill-icon-badge">RESPONSIVE</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy">
+      <h4>JavaScript</h4>
+      <span class="skill-icon-badge">ES6+</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" loading="lazy">
+      <h4>SQL</h4>
+      <span class="skill-icon-badge">QUERIES</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=git" alt="Git" loading="lazy">
+      <h4>Git &amp; GitHub</h4>
+      <span class="skill-icon-badge">VERSION CTRL</span>
+    </div>
+    <div class="skill-icon-card">
+      <img src="https://skillicons.dev/icons?i=ai" alt="Illustrator" loading="lazy">
+      <h4>Illustrator</h4>
+      <span class="skill-icon-badge">VECTOR ART</span>
+    </div>
+    <div class="skill-icon-card">
+      <span class="skill-icon-emoji">✏️</span>
+      <h4>CorelDRAW</h4>
+      <span class="skill-icon-badge">ILLUSTRATION</span>
+    </div>
+    <div class="skill-icon-card">
+      <span class="skill-icon-emoji">📐</span>
+      <h4>UI/UX Design</h4>
+      <span class="skill-icon-badge">WIREFRAMES</span>
+    </div>
+  </div>
+</section>
+<section class="certificates" id="certificates">
+  <div class="section-header">
+    <p class="eyebrow">03 — Learning & experience</p>
+    <h2 class="section-title">Certificates & Internships</h2>
+  </div>
+
+  <div class="certificates-grid reveal">
+    <a href="https://www.coursera.org/account/accomplishments/specialization/891KN99KFYC5" target="_blank" class="cert-card2">
+      <span class="cert-card2-icon">🎓</span>
+      <h3>Google AI Professional Certificate</h3>
+      <p class="cert-card2-issuer">🔎 Google · Coursera</p>
+      <p class="cert-card2-date">📅 7 Courses · 3 months</p>
+      <div class="cert-card2-tags">
+        <span>AI Fundamentals</span>
+        <span>Data Analysis</span>
+        <span>+5 more</span>
+      </div>
+      <span class="cert-card2-verify">↗ Verify Certificate</span>
+    </a>
+
+    <a href="https://www.coursera.org/account/accomplishments/specialization/EFRTTV6U7U6L" target="_blank" class="cert-card2">
+      <span class="cert-card2-icon">✨</span>
+      <h3>Google AI Essentials Specialization</h3>
+      <p class="cert-card2-issuer">🔎 Google · Coursera</p>
+      <p class="cert-card2-date">📅 5 Courses · 1 month</p>
+      <div class="cert-card2-tags">
+        <span>AI Tools</span>
+        <span>Prompting</span>
+        <span>Productivity</span>
+      </div>
+      <span class="cert-card2-verify">↗ Verify Certificate</span>
+    </a>
+
+    <a href="#" target="_blank" class="cert-card2">
+      <span class="cert-card2-icon">🎨</span>
+      <h3>Google UX Design Professional Certificate</h3>
+      <p class="cert-card2-issuer">🔎 Google · Coursera</p>
+      <p class="cert-card2-date">📅 8 Courses · 4 months</p>
+      <div class="cert-card2-tags">
+        <span>UX Research</span>
+        <span>Wireframing</span>
+        <span>Figma</span>
+      </div>
+      <span class="cert-card2-verify">↗ Verify Certificate</span>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1NuGzQ52H-v4q3rqOWF1J75_Pb7d1uSxe/view?usp=sharing" target="_blank" class="cert-card2">
+      <span class="cert-card2-icon">🤖</span>
+      <h3>AI/ML Internship</h3>
+      <p class="cert-card2-issuer">🏢 Decodelabs · Remote</p>
+      <p class="cert-card2-date">📅 1 month</p>
+      <div class="cert-card2-tags">
+        <span>Python</span>
+        <span>TensorFlow</span>
+        <span>NLP</span>
+      </div>
+      <span class="cert-card2-verify">↗ Verify Certificate</span>
+    </a>
+
+    <a href="#" target="_blank" class="cert-card2">
+      <span class="cert-card2-icon">💼</span>
+      <h3>Full Stack Development Internship</h3>
+      <p class="cert-card2-issuer">🏢 CodeAlpha · Remote</p>
+      <p class="cert-card2-date">📅 1 month</p>
+      <div class="cert-card2-tags">
+        <span>Node.js</span>
+        <span>MongoDB</span>
+        <span>Express</span>
+      </div>
+      <span class="cert-card2-verify">↗ Verify Certificate</span>
+    </a>
+    
+  </div>
+</section>
+<section class="projects" id="projects">
+  <div class="section-header">
+    <p class="eyebrow">04 — Things I've built</p>
+    <h2 class="section-title">Projects</h2>
+  </div>
+
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="web">Web Dev</button>
+    <button class="filter-btn" data-filter="ml">AI/Python</button>
+    <button class="filter-btn" data-filter="mobile">Mobile</button>
+  </div>
+
+  <div class="projects-grid reveal">
+    <div class="project-card glass" data-category="ml">
+      <div class="project-tag">AI/Python</div>
+      <h3>📰 Fake News Detection System</h3>
+      <div class="project-stack"><span class="tech-icon" title="React"><img src="https://skillicons.dev/icons?i=react" alt="React" loading="lazy"></span><span class="tech-icon" title="Flask"><img src="https://skillicons.dev/icons?i=flask" alt="Flask" loading="lazy"></span><span class="tech-icon" title="Scikit-learn"><img src="https://skillicons.dev/icons?i=sklearn" alt="Scikit-learn" loading="lazy"></span></div>
+      <p>React + Flask app using TF-IDF vectorization across three classifiers — Random Forest hit ~99% accuracy. Includes SQLite logging and PDF report downloads.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/fake-news-detection" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="ml">
+      <div class="project-tag">AI/Python</div>
+      <h3>🤖 Chatbot</h3>
+      <div class="project-stack"><span class="tech-icon" title="Python"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"></span><span class="badge-tag">💬 NLP</span></div>
+      <p>Rule-based NLP chatbot built in Python for automated, conversational responses.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/DecodeLabs-Internship/tree/main/chatbot" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="ml">
+      <div class="project-tag">AI/Python</div>
+      <h3>🖼️ Image Recognition</h3>
+      <div class="project-stack"><span class="tech-icon" title="TensorFlow"><img src="https://skillicons.dev/icons?i=tensorflow" alt="TensorFlow" loading="lazy"></span><span class="badge-tag">🧩 CNN</span><span class="tech-icon" title="Python"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"></span></div>
+      <p>CNN-based image classification model built with TensorFlow to recognize and categorize images.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/DecodeLabs-Internship/tree/main/AI-P4" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="ml">
+      <div class="project-tag">AI/Python</div>
+      <h3>🎯 AI Recommendation System</h3>
+      <div class="project-stack"><span class="tech-icon" title="Python"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"></span><span class="badge-tag">🧮 Content-based Filtering</span></div>
+      <p>Content-based recommendation engine that suggests items to users based on similarity in item features.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/DecodeLabs-Internship/tree/main/AI-P3" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="web">
+      <div class="project-tag">Web Design</div>
+      <h3>🕯️ Lumecor Candles</h3>
+      <div class="project-stack"><span class="tech-icon" title="HTML"><img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy"></span><span class="tech-icon" title="CSS"><img src="https://skillicons.dev/icons?i=css" alt="CSS" loading="lazy"></span><span class="tech-icon" title="JavaScript"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy"></span></div>
+      <p>Multi-page luxury candle brand website — built with plain HTML, CSS, and JS, with a focus on elegant, editorial-style visuals.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/LUMECOR_Candles" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="ml">
+      <div class="project-tag">AI/Python</div>
+      <h3>🗂️ TaskCraft</h3>
+      <div class="project-stack"><span class="tech-icon" title="FastAPI"><img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" loading="lazy"></span><span class="tech-icon" title="Python"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"></span><span class="tech-icon" title="JavaScript"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy"></span><span class="tech-icon" title="HTML"><img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy"></span><span class="tech-icon" title="CSS"><img src="https://skillicons.dev/icons?i=css" alt="CSS" loading="lazy"></span><span class="tech-icon" title="SQLite"><img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" loading="lazy"></span></div>
+      <p>Full-stack, real-time collaborative task manager built with FastAPI. Features JWT auth, task sharing/collaboration, a drag-and-drop Kanban board, an analytics dashboard, CSV export.</p>
+      <div class="project-links">
+        <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a>
+        <a href="https://github.com/aminaarif710/taskmanager" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="web">
+      <div class="project-tag">Full Stack</div>
+      <h3>👥 SocialHub</h3>
+      <div class="project-stack"><span class="tech-icon" title="Node.js"><img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy"></span><span class="tech-icon" title="Express"><img src="https://skillicons.dev/icons?i=express" alt="Express" loading="lazy"></span><span class="tech-icon" title="MongoDB"><img src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB" loading="lazy"></span><span class="badge-tag">☁️ Cloudinary</span></div>
+      <p>Mini social media app with a 3-column feed layout, image/video posts, likes, comments, follow system, and profile editing. Deployed live on Vercel.</p>
+      <div class="project-links">
+        <a href="https://socialhub-ashy.vercel.app" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a>
+        <a href="https://github.com/aminaarif710/codealpha_tasks/tree/main/Task2_social-media-app" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="web">
+      <div class="project-tag">Full Stack</div>
+      <h3>🛒 Electro</h3>
+      <div class="project-stack"><span class="tech-icon" title="Node.js"><img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy"></span><span class="tech-icon" title="Express"><img src="https://skillicons.dev/icons?i=express" alt="Express" loading="lazy"></span><span class="tech-icon" title="SQLite"><img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" loading="lazy"></span></div>
+      <p>Dark-themed electronics e-commerce store with product search, category filters, a slide-in cart drawer, full checkout flow, and account authentication.</p>
+      <div class="project-links">
+        <a href="https://electro-amina.bonto.run" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a>
+        <a href="https://github.com/aminaarif710/codealpha_tasks/tree/main/Task1_E-commerce/express_ecommerce" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="mobile">
+      <div class="project-tag">Mobile</div>
+      <h3>✈️ Wanderly</h3>
+      <div class="project-stack"><span class="tech-icon" title="Flutter"><img src="https://skillicons.dev/icons?i=flutter" alt="Flutter" loading="lazy"></span><span class="tech-icon" title="Dart"><img src="https://skillicons.dev/icons?i=dart" alt="Dart" loading="lazy"></span><span class="tech-icon" title="Firebase"><img src="https://skillicons.dev/icons?i=firebase" alt="Firebase" loading="lazy"></span></div>
+      <p>Flutter travel app with Firebase backend, interactive maps, and multi-step trip planning flows.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/wanderly" target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-category="web">
+      <div class="project-tag">Web Design</div>
+      <h3>🎉 Moments & Co.</h3>
+      <div class="project-stack"><span class="tech-icon" title="HTML"><img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy"></span><span class="tech-icon" title="CSS"><img src="https://skillicons.dev/icons?i=css" alt="CSS" loading="lazy"></span><span class="tech-icon" title="JavaScript"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy"></span></div>
+      <p>Event management website designed and built for planning and showcasing events.</p>
+      <div class="project-links">
+        <!-- <a href="#" target="_blank" class="project-link project-link-demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2.5 4.5-2.5 7 0 1.2.3 2.3.8 3.3L8 14.5V19l2.5-1.5c.4.2.8.4 1.3.5v3l2-1 2 1v-3c.5-.1.9-.3 1.3-.5L19.5 19v-4.5l-2.3-2.2c.5-1 .8-2.1.8-3.3 0-2.5-1-5-2.5-7L14 3.5 12 2z"/></svg> Live Demo</a> -->
+        <a href="https://github.com/aminaarif710/Moments-Co." target="_blank" class="project-link project-link-repo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="section-header">
+    <p class="eyebrow">05 — Let's talk</p>
+    <h2 class="section-title">Get In Touch</h2>
+  </div>
+
+  <div class="contact-grid reveal">
+    <div class="contact-info glass">
+      <h3 class="contact-heading">Let's build something together</h3>
+      <p class="contact-text">Have a project in mind or want to collaborate? I'm always open to discussing design, development, or ML work — feel free to reach out through the form or any of the links below.</p>
+
+      <div class="contact-list">
+        <a href="mailto:aminaarif710@gmail.com" class="contact-row">
+          <span class="contact-row-icon">✉️</span>
+          <span class="contact-row-text">
+            <span class="contact-label">Email</span>
+            <span>aminaarif710@gmail.com</span>
+          </span>
         </a>
-        <a href="https://wa.me/923279513430" class="contact-item" target="_blank">
-          💬 <span>WhatsApp: +92 3279513430</span>
+        <a href="https://www.linkedin.com/in/amina-arif-300a79310" target="_blank" class="contact-row">
+          <span class="contact-row-icon">💼</span>
+          <span class="contact-row-text">
+            <span class="contact-label">LinkedIn</span>
+            <span>amina-arif-300a79310</span>
+          </span>
         </a>
-        <a href="https://github.com/aminaarif710" class="contact-item" target="_blank">
-          🐙 <span>github.com/aminaarif710</span>
+        <a href="https://github.com/aminaarif710" target="_blank" class="contact-row">
+          <span class="contact-row-icon">💻</span>
+          <span class="contact-row-text">
+            <span class="contact-label">GitHub</span>
+            <span>aminaarif710</span>
+          </span>
+        </a>
+        <a href="https://www.fiverr.com/s/WeZbKax" target="_blank" class="contact-row">
+          <span class="contact-row-icon">🛠️</span>
+          <span class="contact-row-text">
+            <span class="contact-label">Fiverr</span>
+            <span>Amina Arif</span>
+          </span>
         </a>
       </div>
     </div>
-  </section>
 
-  <footer>
-    <span>© 2025 Aimna Arif</span>
-    <span>Made with ❤️ in Pakistan</span>
-  </footer>
+    <form class="contact-form glass" id="contactForm" action="https://formspree.io/f/mljrvldn" method="POST">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit">Send Message ↗</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-name gradient-text">Amina Arif</span>
+      <p class="footer-tagline">© 2026 · Full Stack Developer &amp; ML Enthusiast · Built with <svg class="footer-heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.33-8.2C1.06 10.6 1.5 7.5 4 5.9c2.1-1.35 4.6-.8 6 1.1l2 2.7 2-2.7c1.4-1.9 3.9-2.45 6-1.1 2.5 1.6 2.94 4.7 1.33 6.9C18.7 16.65 12 21 12 21z"/></svg></p>
+    </div>
+
+    <div class="footer-right">
+      <a href="https://github.com/aminaarif710" target="_blank" class="social-icon" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.89.12 3.19.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.02 2.89-.02 3.29 0 .32.22.7.83.58C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/amina-arif-300a79310" target="_blank" class="social-icon" aria-label="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.28 2.38 4.28 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</footer>
 
   <script src="script.js"></script>
 </body>
